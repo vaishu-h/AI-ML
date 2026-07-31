@@ -1,0 +1,92 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load Dataset
+df = pd.read_csv("/content/StudentsPerformance_with_headers.csv")
+
+# --- Error Diagnosis and Fix --- #
+# The previous errors indicated 'Hours_Studied' and 'Exam_Score' were incorrect.
+# From the printed 'DataFrame columns:', we've identified the correct column names:
+# 'Weekly study hours' for study hours and 'GRADE' for exam scores.
+
+# Sort data by 'Weekly study hours'
+df = df.sort_values("Weekly study hours")
+
+# Line Chart
+plt.figure(figsize=(6,4))
+plt.plot(df["Weekly study hours"], df["GRADE"], marker='o')
+plt.title("Study Hours vs Exam Score")
+plt.xlabel("Weekly Study Hours")
+plt.ylabel("Grade")
+plt.grid(True)
+plt.show()
+
+# Scatter Plot
+plt.figure(figsize=(6,4))
+plt.scatter(df["Weekly study hours"], df["GRADE"])
+plt.title("Study Hours vs Exam Score (Scatter Plot)")
+plt.xlabel("Weekly Study Hours")
+plt.ylabel("Grade")
+plt.grid(True)
+plt.show()
+
+# Histogram
+plt.figure(figsize=(6,4))
+plt.hist(df["GRADE"], bins=10)
+plt.title("Grade Distribution")
+plt.xlabel("Grade")
+plt.ylabel("Frequency")
+plt.grid(True)
+plt.show()
+
+# Bar Chart
+avg = df.groupby("Sex")["GRADE"].mean()
+
+plt.figure(figsize=(6,4))
+plt.bar(avg.index.astype(str), avg.values)
+plt.title("Average Grade by sex")
+plt.xlabel("sex")
+plt.ylabel("Average Grade")
+plt.show()
+
+# Pie Chart
+gender = df["Sex"].value_counts()
+
+plt.figure(figsize=(6,6))
+plt.pie(gender.values, labels=gender.index.astype(str), autopct="%1.1f%%")
+plt.title("Gender Distribution")
+plt.show()
+
+# Box Plot
+plt.figure(figsize=(5,5))
+plt.boxplot(df["GRADE"])
+plt.title("Grade Box Plot")
+plt.ylabel("Grade")
+plt.show()
+ouput:
+https://colab.research.google.com/drive/1MirCIfh68akxM-dPNrLmC1q3i0TP4JY7#scrollTo=1dOJb3L8BzCs&fullscreenOutput=true
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+# Load dataset
+df = pd.read_csv("/content/StudentsPerformance_with_headers.csv")
+# Select numeric columns
+numeric_df = df.select_dtypes(include="number")
+# Correlation matrix
+correlation = numeric_df.corr()
+# Plot heatmap
+plt.figure(figsize=(12, 8))
+sns.heatmap(
+    correlation,
+    annot=True,
+    cmap="coolwarm",
+    fmt=".2f",
+    linewidths=0.5,
+    square=True
+)
+plt.title("Correlation Heatmap")
+plt.tight_layout()
+plt.show()
+output:
+https://colab.research.google.com/drive/1MirCIfh68akxM-dPNrLmC1q3i0TP4JY7#scrollTo=0UgnYg8gCtYI&fullscreenOutput=true
