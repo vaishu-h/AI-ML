@@ -1,0 +1,162 @@
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("/content/Education Indicators 2014.csv")
+
+# Check missing values
+print(df.isnull().sum())
+
+# Remove duplicate rows
+df = df.drop_duplicates()
+
+# Fill missing values in GDP
+df["GDP"] = df["GDP"].fillna(df["GDP"].mean())
+
+# Save cleaned dataset
+df.to_csv("Cleaned_Data.csv", index=False)
+
+# Filter countries with GDP greater than the average GDP
+high_gdp = df[df["GDP"] > df["GDP"].mean()]
+print(high_gdp)
+
+# Filter countries where unemployment is below 5%
+low_unemployment = df[df["UNEMP"] < 5]
+print(low_unemployment)
+
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("/content/Education Indicators 2014.csv")
+
+# Check missing values
+print(df.isnull().sum())
+
+# Remove duplicate rows
+df = df.drop_duplicates()
+
+# Fill missing values in GDP
+df["GDP"] = df["GDP"].fillna(df["GDP"].mean())
+
+# Save cleaned dataset
+df.to_csv("Cleaned_Data.csv", index=False)
+
+# Filter countries with GDP greater than the average GDP
+high_gdp = df[df["GDP"] > df["GDP"].mean()]
+print(high_gdp)
+
+# Filter countries where unemployment is below 5%
+low_unemployment = df[df["UNEMP"] < 5]
+print(low_unemployment)
+output:
+Country Name    0
+PPT             0
+GDP             0
+PRPE            0
+OOCP            0
+ESE             0
+EPE             0
+UNEMP           0
+LEB             0
+TDP             0
+dtype: int64
+                  Country Name         PPT           GDP  PRPE      OOCP  \
+25      E. Asia & Pacific(-hi)  2020656037  1.274400e+13  0.75   6301808   
+26           Early-demographic  3079001949  1.027220e+13  3.40  20868796   
+27         East Asia & Pacific  2264064351  2.162540e+13  0.74   6488666   
+29        Europe &Central Asia   903987814  2.343880e+13  1.23   1423031   
+31                   Euro area   338617134  1.344940e+13  2.23    189071   
+33              European Union   508344735  1.857380e+13  1.59    409889   
+39                 High income  1180597445  5.007110e+13  1.44   2309701   
+45                   IBRD only  4480656590  2.679280e+13  2.51  15628908   
+46            IDA & IBRD total  6104461024  2.915990e+13  4.10  58664280   
+55          Latin America(-hi)   598846559  5.753830e+12  4.79   3480099   
+58     Latin America&Caribbean   626285603  6.232860e+12  4.77   3633176   
+61         Lower middle income  2885248344  5.889440e+12  3.10  30376606   
+62         Low & middle income  6080182833  2.832630e+13  4.09  58633756   
+64   Late-demographic dividend  2235786397  1.964470e+13  1.50   5386553   
+69               Middle income  5458860818  2.791960e+13  2.88  39207684   
+80                OECD members  1274981875  4.889980e+13  1.39   2779138   
+96      East Asia&Pacific(IDA)  1995584007  1.271970e+13  0.75   6246218   
+98          Latin America(IDA)   610149938  6.019890e+12  4.83   3533954   
+104        Upper middle income  2573612474  2.202420e+13  2.55   8831078   
+106                      World  7260780278  7.837710e+13  3.81  60943456   
+
+           ESE        EPE  UNEMP    LEB  TDP  
+25   139756448  167582400   4.58  73.99    6  
+26   272891456  355815200   5.66  69.04    6  
+27   154212112  180388848   4.52  74.93    6  
+29    78143392   49350704   9.01  76.89    5  
+31    28055416   18148330  11.53  81.65    6  
+33    42786516   28606016  10.21  80.67    6  
+39    90841792   75883424   7.37  80.58    6  
+45   373634784  419335712   5.61  72.05    6  
+46   478212864  644414208   5.67  69.75    6  
+55    61868840   63043688   6.54  74.72    6  
+58    64141980   65342340   6.58  74.94    6  
+61   239921488  331002304   5.25  67.25    6  
+62   477174112  643171328   5.64  69.68    6  
+64   164160592  158910240   5.10  75.12    6  
+69   441802272  537632896   5.60  70.64    6  
+80   107619152   89315032   7.34  80.12    6  
+96   137370112  165744688   4.59  74.03    6  
+98    62970044   64228640   6.60  74.83    6  
+104  201880784  206630624   5.90  74.44    6  
+106  568015872  719054784   5.93  71.45    6  
+               Country Name         PPT           GDP   PRPE      OOCP  \
+2      United Arab Emirates     9086139  4.019580e+11   0.22     14611   
+6                     Benin    10598482  9.707432e+09  10.84     70228   
+7              Burkina Faso    17589198  1.225714e+10   6.87    956718   
+12                   Bhutan      765008  1.958820e+09   6.25     10967   
+14              Switzerland     8188649  7.027060e+11   1.24      1671   
+16            Cote d'Ivoire    22157107  3.421769e+10  15.01    878850   
+17                 Cameroon    22773014  3.205082e+10  12.73    193251   
+25   E. Asia & Pacific(-hi)  2020656037  1.274400e+13   0.75   6301808   
+27      East Asia & Pacific  2264064351  2.162540e+13   0.74   6488666   
+30                  Ecuador    15902916  1.022920e+11   1.35     63225   
+36                    Ghana    26786598  3.861654e+10   2.65    413314   
+37                   Guinea    12275527  6.624068e+09  13.64    416632   
+38                Guatemala    16015494  5.872209e+10   9.31    257525   
+40     Hong Kong SAR, China     7241700  2.912290e+11   0.53      1913   
+41                 Honduras     7961680  1.938096e+10   1.64     53956   
+53               Kazakhstan    17289224  2.214160e+11   0.04      5110   
+56                  Lao PDR     6689300  1.173903e+10   6.92     36499   
+57                  Liberia     4396554  2.013000e+09   6.04    442455   
+68                   Mexico   125385833  1.298180e+12   0.82    340062   
+72                  Myanmar    53437159  6.557473e+10   0.20    284278   
+74                 Mongolia     2909871  1.222651e+10   0.05     10311   
+79                    Nepal    28174724  1.981197e+10  10.22    173764   
+84                     Peru    30973148  2.010210e+11   4.20    161695   
+87               South Asia  1721152580  2.584630e+12   3.23  11322410   
+96   East Asia&Pacific(IDA)  1995584007  1.271970e+13   0.75   6246218   
+100             Timor-Leste     1212107  1.399000e+09  17.75      3869   
+101         South Asia(IDA)  1721152580  2.584630e+12   3.23  11322410   
+
+           ESE        EPE  UNEMP    LEB  TDP  
+2       411040     409776   3.60  77.37    5  
+6       896763    2133330   1.00  59.51    6  
+7       841886    2594024   3.10  58.59    6  
+12       74227     101667   2.80  69.47    7  
+14      616127     483886   4.50  82.85    6  
+16     1418361    3176874   4.00  51.56    6  
+17     2000076    4142775   4.30  55.49    6  
+25   139756448  167582400   4.58  73.99    6  
+27   154212112  180388848   4.52  74.93    6  
+30     1877666    2067545   4.60  75.87    6  
+36     2265692    4117152   2.40  61.31    6  
+37      715702    1729630   1.80  58.73    6  
+38     1165624    2417429   2.90  71.72    6  
+40      415971     324171   3.20  83.98    6  
+41      619832    1150042   3.90  73.14    6  
+53     1661586    1122282   4.10  71.62    4  
+56      600747     870893   1.40  66.12    5  
+57      222857     683977   3.80  60.83    6  
+68    12993322   14627368   4.90  76.72    6  
+72     3191268    5177276   3.30  65.86    5  
+74      285597     239289   4.80  69.46    5  
+79     3163946    4401780   2.70  69.60    5  
+84     2670847    3495614   4.20  74.53    6  
+87   153192192  191118304   3.90  68.12    5  
+96   137370112  165744688   4.59  74.03    6  
+100     118935     245847   4.70  68.26    6  
+101  153192192  191118304   3.90  68.12    5  
+https://colab.research.google.com/notebooks/intro.ipynb#scrollTo=WAji-K32Mpnf&fullscreenOutput=true
