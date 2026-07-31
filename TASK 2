@@ -1,0 +1,129 @@
+pip install pandas 
+
+import pandas as pd
+
+# Load Dataset
+df = pd.read_csv("/content/health care diabetes.csv")
+
+print("First 5 Rows")
+print(df.head())
+
+print("\nStatistical Summary")
+print(df.describe())
+
+print("\nData Types")
+print(df.dtypes)
+
+print("\nMissing Values")
+print(df.isnull().sum())
+
+print("\nUnique Values Count")
+print(df.nunique())
+
+print("\nDataset Shape")
+print(df.shape)
+
+print("\nRandom 10 Records")
+print(df.sample(10))
+
+Output : 
+
+First 5 Rows
+   Pregnancies  Glucose  BloodPressure  SkinThickness  Insulin   BMI  \
+0            6      148             72             35        0  33.6   
+1            1       85             66             29        0  26.6   
+2            8      183             64              0        0  23.3   
+3            1       89             66             23       94  28.1   
+4            0      137             40             35      168  43.1   
+
+   DiabetesPedigreeFunction  Age  Outcome  
+0                     0.627   50        1  
+1                     0.351   31        0  
+2                     0.672   32        1  
+3                     0.167   21        0  
+4                     2.288   33        1  
+
+Statistical Summary
+       Pregnancies     Glucose  BloodPressure  SkinThickness     Insulin  \
+count   768.000000  768.000000     768.000000     768.000000  768.000000   
+mean      3.845052  120.894531      69.105469      20.536458   79.799479   
+std       3.369578   31.972618      19.355807      15.952218  115.244002   
+min       0.000000    0.000000       0.000000       0.000000    0.000000   
+25%       1.000000   99.000000      62.000000       0.000000    0.000000   
+50%       3.000000  117.000000      72.000000      23.000000   30.500000   
+75%       6.000000  140.250000      80.000000      32.000000  127.250000   
+max      17.000000  199.000000     122.000000      99.000000  846.000000   
+
+              BMI  DiabetesPedigreeFunction         Age     Outcome  
+count  768.000000                768.000000  768.000000  768.000000  
+mean    31.992578                  0.471876   33.240885    0.348958  
+std      7.884160                  0.331329   11.760232    0.476951  
+min      0.000000                  0.078000   21.000000    0.000000  
+25%     27.300000                  0.243750   24.000000    0.000000  
+50%     32.000000                  0.372500   29.000000    0.000000  
+75%     36.600000                  0.626250   41.000000    1.000000  
+max     67.100000                  2.420000   81.000000    1.000000  
+
+Data Types
+Pregnancies                   int64
+Glucose                       int64
+BloodPressure                 int64
+SkinThickness                 int64
+Insulin                       int64
+BMI                         float64
+DiabetesPedigreeFunction    float64
+Age                           int64
+Outcome                       int64
+dtype: object
+
+Missing Values
+Pregnancies                 0
+Glucose                     0
+BloodPressure               0
+SkinThickness               0
+Insulin                     0
+BMI                         0
+DiabetesPedigreeFunction    0
+Age                         0
+Outcome                     0
+dtype: int64
+
+Unique Values Count
+Pregnancies                  17
+Glucose                     136
+BloodPressure                47
+SkinThickness                51
+Insulin                     186
+BMI                         248
+DiabetesPedigreeFunction    517
+Age                          52
+Outcome                       2
+dtype: int64
+
+Dataset Shape
+(768, 9)
+
+Random 10 Records
+     Pregnancies  Glucose  BloodPressure  SkinThickness  Insulin   BMI  \
+631            0      102             78             40       90  34.5   
+461            1       71             62              0        0  21.8   
+252            2       90             80             14       55  24.4   
+375           12      140             82             43      325  39.2   
+409            1      172             68             49      579  42.4   
+136            0      100             70             26       50  30.8   
+765            5      121             72             23      112  26.2   
+500            2      117             90             19       71  25.2   
+497            2       81             72             15       76  30.1   
+277            0      104             64             23      116  27.8   
+
+     DiabetesPedigreeFunction  Age  Outcome  
+631                     0.238   24        0  
+461                     0.416   26        0  
+252                     0.249   24        0  
+375                     0.528   58        1  
+409                     0.702   28        1  
+136                     0.597   21        0  
+765                     0.245   30        0  
+500                     0.313   21        0  
+497                     0.547   25        0  
+277                     0.454   23        0
